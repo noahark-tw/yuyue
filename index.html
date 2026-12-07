@@ -112,7 +112,7 @@
   .other{margin-top:10px;display:none}
   .other.show{display:block;animation:fadeIn .3s ease}
   .field[hidden]{display:none}
-  #knifeField:not([hidden]),#bdField:not([hidden]){animation:fadeIn .4s ease}
+  #knifeField:not([hidden]),#tripField:not([hidden]),#bdField:not([hidden]){animation:fadeIn .4s ease}
   @keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
   .tips{background:var(--cream);padding:12px 16px 12px 34px;margin:0 0 12px;list-style:none}
@@ -173,7 +173,7 @@
     <div class="hero-text">
       <div class="eyebrow">NOAH'S ARK ART CENTER</div>
       <h1>諾亞<em>方舟</em></h1>
-      <p class="sub">靈魂鑑定與問事・靈魂療癒・刀療消業除穢</p>
+      <p class="sub">靈魂鑑定與問事・靈魂療癒・刀療消業除穢・看不見的花蓮</p>
       <div class="divider"><i></i></div>
       <p class="slogan">從秀姑巒溪，<br>航向星際。</p>
       <div class="by">諾亞方舟國際藝術中心｜預約問卷</div>
@@ -212,6 +212,7 @@
           <div><b>靈魂鑑定與問事</b><span>認出你的天命與祖命<br>看見靈魂專屬的方舟</span></div>
           <div><b>靈魂療癒</b><span>方舟要航行，帆上得有光<br>為靈魂補足光和能量</span></div>
           <div><b>刀療消業除穢</b><span>清空靈魂方舟的船艙<br>讓累世的重量不再拖住你</span></div>
+          <div><b>看不見的花蓮</b><span>觀光客看見的是風景<br>我們帶你看見的是能量</span></div>
         </div>
       </div>
     </section>
@@ -298,6 +299,9 @@
               <div class="chip" data-v="靈魂的美容">靈魂的美容<small>開心開運・90 分鐘</small></div>
               <div class="grp">刀療消業除穢</div>
               <div class="chip" data-v="刀療消業除穢" data-knife="1">古法刀療<small>消業、除穢、能量調頻、重啟運勢</small></div>
+              <div class="grp">看不見的花蓮</div>
+              <div class="chip" data-v="看不見的花蓮｜能量一日遊" data-trip="1">能量一日遊<small>五個能量之地・3 人以上成團</small></div>
+              <div class="chip" data-v="看不見的花蓮｜一對一客製遊" data-trip="1">一對一客製遊<small>依你的需求規劃・老師全程陪伴</small></div>
               <div class="grp">都還不確定</div>
               <div class="chip" data-v="還不確定，請老師建議">還不確定<small>請老師幫我建議</small></div>
             </div>
@@ -311,6 +315,11 @@
               <div class="chip" data-v="180 分鐘 重建轉化型">180 分鐘<small>重建轉化型・人生重大轉折</small></div>
               <div class="chip" data-v="不確定，請老師建議">不確定<small>請老師幫我建議</small></div>
             </div>
+          </div>
+          <div class="field" data-k="tripPeople" id="tripField" hidden>
+            <label class="q" for="tripPeople">花蓮旅遊：一共幾個人？<span class="req">*</span></label>
+            <p class="hint">能量一日遊 3 人以上成團；人數不夠也可以先填，小幫手會幫你安排。</p>
+            <input type="text" id="tripPeople" placeholder="例如 3 人" inputmode="numeric">
           </div>
           <div class="field" data-k="birthDate" id="bdField" hidden>
             <label class="q" for="birthDate">完整出生年月日<span class="req">*</span></label>
@@ -454,6 +463,7 @@
       if (g.dataset.group === 'services') {
         document.getElementById('bdField').hidden = !g.querySelector('.chip.on[data-bd]');
         document.getElementById('knifeField').hidden = !g.querySelector('.chip.on[data-knife]');
+        document.getElementById('tripField').hidden = !g.querySelector('.chip.on[data-trip]');
       }
       if (g.dataset.group === 'lineJoined') {
         document.getElementById('lineRemind').hidden = c.dataset.v === '已經加入';
@@ -513,6 +523,7 @@
     need('photo', photoData, '照片');
     need('services', picked('services').length, '預約項目');
     if (!document.getElementById('knifeField').hidden) need('knifeLen', picked('knifeLen').length, '刀療想做多久');
+    if (!document.getElementById('tripField').hidden) need('tripPeople', val('tripPeople'), '花蓮旅遊人數');
     if (!document.getElementById('bdField').hidden) need('birthDate', val('birthDate'), '完整出生年月日');
     need('mode', picked('mode').length, '想用什麼方式');
     need('why', val('why'), '為什麼想預約');
@@ -533,6 +544,7 @@
       name: val('name'), birthYear: val('birthYear'), contact: val('contact'),
       services: picked('services').join('、'),
       knifeLen: document.getElementById('knifeField').hidden ? '' : picked('knifeLen').join(''),
+      tripPeople: document.getElementById('tripField').hidden ? '' : val('tripPeople'),
       birthDate: document.getElementById('bdField').hidden ? '' : val('birthDate'),
       mode: picked('mode').join('、'), dates: val('dates'), why: val('why'), expect: val('expect'),
       source: source, whyUs: val('whyUs'), canGive: val('canGive'), hopeGive: val('hopeGive'),
